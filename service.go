@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"log/slog"
 	"net/http"
 	"net/url"
@@ -117,13 +118,13 @@ func logFates(ctx context.Context, fates []*pickFate) {
 		counts[fate.Outcome]++
 		switch fate.Outcome {
 		case "unmatched", "invalid":
-			slog.WarnContext(ctx, "A pick was "+fate.Outcome+"; left out.", "url", fate.Url, "reason", fate.Reason)
+			slog.WarnContext(ctx, "A pick was "+fate.Outcome+"; left out.", slog.Group("url", slog.String("full", fate.Url)), "reason", fate.Reason)
 		case "added":
-			slog.InfoContext(ctx, "A pick was added.", "url", fate.Url, "film", fate.Film, "title", fate.Title, "year", fate.Year, "by", fate.By)
+			slog.InfoContext(ctx, "A pick was added.", slog.Group("url", slog.String("full", fate.Url)), "film", fate.Film, "title", fate.Title, "year", fate.Year, "by", fate.By)
 		}
 	}
 	slog.InfoContext(ctx, "Fed the picks.", "added", counts["added"], "listed", counts["listed"], "unmatched", counts["unmatched"],
-		"deferred", counts["deferred"], "invalid", counts["invalid"])
+		"deferred_picks", counts["deferred"], "invalid", counts["invalid"])
 }
 
 func run(ctx context.Context) error {
@@ -170,13 +171,19 @@ func run(ctx context.Context) error {
 	return nil
 }
 
-func main() {
-	logger := errorLogger.NewWithErrorContextExtractor(
-		slog.NewJSONHandler(os.Stdout, nil),
+// newLogger is utils_go's context logger, writing to writer: it writes the error a line's context carries as ECS's
+// error object.
+func newLogger(writer io.Writer) *errorLogger.Logger {
+	return errorLogger.NewWithErrorContextExtractor(
+		slog.NewJSONHandler(writer, nil),
 		&altshiftLog.ErrorContextExtractor{
 			ContextExtractors: []altshiftLog.ContextExtractor{httpContextExtractor.New()},
 		},
 	)
+}
+
+func main() {
+	logger := newLogger(os.Stdout)
 	slog.SetDefault(logger.Logger)
 
 	if err := run(context.Background()); err != nil {
