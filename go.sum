@@ -1,7 +1,7 @@
 github.com/altshiftab/authentication_go v1.35.0 h1:iK3KXo7UzDAp1ygvpCGFaLOOGLXCfPUejpFqYK7xIgs=
 github.com/altshiftab/authentication_go v1.35.0/go.mod h1:A7HrurPR3idrYc2hhSsJQ/gBSqlrGEz5mxfFYyAqwpk=
-github.com/altshiftab/utils_go v1.145.0 h1:4LHQoKpJDxXp0u7zZBp/McitiTgB7SvS/ljTJXW2Tb8=
-github.com/altshiftab/utils_go v1.145.0/go.mod h1:lNBqVAWMIhIISNz0pOQnsqRsCPg6S50Q62GH6slGBOk=
+github.com/altshiftab/utils_go v1.147.0 h1:u6WGb4XCEyiUwWNQUQR+siiyi109qQQcy6TEFm6N4rw=
+github.com/altshiftab/utils_go v1.147.0/go.mod h1:lNBqVAWMIhIISNz0pOQnsqRsCPg6S50Q62GH6slGBOk=
 github.com/google/go-tpm v0.9.8 h1:slArAR9Ft+1ybZu0lBwpSmpwhRXaa85hWtMinMyRAWo=
 github.com/google/go-tpm v0.9.8/go.mod h1:h9jEsEECg7gtLis0upRBQU+GhYVH6jMjrFxI8u6bVUY=
 github.com/google/go-tpm-tools v0.3.13-0.20230620182252-4639ecce2aba h1:qJEJcuLzH5KDR0gKc0zcktin6KSAwL7+jWKBYceddTc=

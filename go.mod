@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/altshiftab/authentication_go v1.35.0
-	github.com/altshiftab/utils_go v1.145.0
+	github.com/altshiftab/utils_go v1.147.0
 	github.com/vphpersson/tpm_signer v0.6.1
 )
 
